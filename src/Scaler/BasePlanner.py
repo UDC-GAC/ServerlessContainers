@@ -78,7 +78,7 @@ class BasePlanner(ABC):
     def _apply_execution_priority(items):
         def _priority(_i):
             amount, field = _i.get("amount"), _i.get("field")
-            # Operations store the absolute amount, so scale-down operations must be considered as negative amounts
+            # Operations (not requests) store the absolute amount, so scale-down operations must be considered as negative amounts
             if _i.get("op_type") == "SCALE_DOWN":
                 amount = -amount
 
